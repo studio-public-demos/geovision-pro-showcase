@@ -4,6 +4,10 @@ This project is a high-performance, interactive 3D product showcase for a geomat
 
 An immersive WebGL-powered website featuring a procedurally-built LiDAR scanner, interactive terrain mapping, a full product catalog targeting 10 industry verticals, and a waitlist-driven lead capture flow — built entirely in a single, zero-dependency HTML file.
 
+[![GeoVision Pro Screenshot](assets/screenshot.png)](https://studio-public-demos.github.io/geovision-pro-showcase/)
+
+**[▶ Open Live Demo](https://studio-public-demos.github.io/geovision-pro-showcase/)**
+
 ---
 
 ## ☁️ Powered by NebulaCloud Studio
