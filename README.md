@@ -67,6 +67,8 @@ This use case template serves organizations across the geospatial ecosystem:
 
 ## Quick Start
 
+**[▶ Open Live Demo](https://studio-public-demos.github.io/geovision-pro-showcase/)**
+
 ```bash
 git clone https://github.com/studio-public-demos/geovision-pro-showcase.git
 cd geovision-pro-showcase
