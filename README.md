@@ -1,14 +1,33 @@
-# GeoVision Pro - Immersive 3D Geospatial Product Showcase
+# GeoVision Pro — Immersive 3D Geospatial Product Showcase
 
-**A modern, immersive 3D website for a geomatics company showcasing LiDAR scanning, mobile mapping, and surveying products with interactive WebGL visualizations.**
+This project is a high-performance, interactive 3D product showcase for a geomatics company, deployed as a demonstration of the capabilities enabled by **[NebulaCloud Studio](https://nebulacloud.studio)**.
 
-Built as a reference use case by [NebulaCloud Studio](https://nebulacloud.studio) demonstrating how AI-powered development can deliver production-grade 3D experiences for the geospatial industry.
+An immersive WebGL-powered website featuring a procedurally-built LiDAR scanner, interactive terrain mapping, a full product catalog targeting 10 industry verticals, and a waitlist-driven lead capture flow — built entirely in a single, zero-dependency HTML file.
+
+---
+
+## ☁️ Powered by NebulaCloud Studio
+
+NebulaCloud Studio is the ultimate platform for geospatial professionals, engineering firms, and technical agencies that need to bridge the gap between complex data products and compelling, high-performance web-based product showcases.
+
+### Elevate Your Sales Pipeline
+
+- **Immersive Product Demos:** Replace static brochures and spec sheets with browser-native, interactive 3D product experiences that let prospects explore LiDAR and surveying instruments in real-time.
+- **Target Every Vertical:** One asset, every audience. Surface relevant messaging for surveyors, civil engineers, mining operators, urban planners, environmental agencies, and infrastructure teams — all from a single codebase.
+- **Capture Qualified Leads:** Integrated waitlist and inquiry forms built for geospatial buying cycles. Route high-intent prospects directly to your sales team or platform waitlist.
+- **Rapid, Reliable Deployment:** Skip weeks of front-end development. NebulaCloud Studio delivers complete, production-ready product showcases in minutes — from concept to live deployment.
+
+### 🌟 Join the Future of Geospatial Product Delivery
+
+NebulaCloud Studio handles the heavy lifting of 3D visualization, responsive design, and lead capture infrastructure — allowing geospatial companies to focus on their hardware and data products.
+
+**👉 Ready to transform your geospatial product marketing? [Join our waitlist at nebulacloud.studio](https://nebulacloud.studio)**
 
 ---
 
 ## Target Industries & Audiences
 
-This use case is relevant to organizations across the geospatial and surveying ecosystem:
+This use case template serves organizations across the geospatial ecosystem:
 
 | Industry | Application |
 |---|---|
@@ -25,43 +44,15 @@ This use case is relevant to organizations across the geospatial and surveying e
 
 ---
 
-## Features
+## Technical Highlights
 
-- **Animated 3D LiDAR Scanner** — Fully procedural Three.js model with rotating mirror, laser beams, and surrounding point cloud
-- **Interactive Terrain Demo** — Toggle between terrain mesh, point cloud, and scan animation views with orbit controls
-- **Product Catalog** — Six product cards (terrestrial scanner, UAV LiDAR, mobile mapper, SLAM handheld, software, total station) with tech specs
-- **Industry-Audience Badges** — Targeted messaging for surveying, civil engineering, construction, mining, urban planning, and more
-- **Waitlist CTA** — Email capture form directing qualified leads to nebulacloud.studio/waitlist
-- **Contact Form** — Inquiry form with product interest selection
-- **Responsive Design** — Mobile-first with hamburger navigation, fluid layouts, touch-friendly targets (44px+)
-- **Performance Optimized** — Import map-based Three.js loading, shadow mapping, fog, particle systems
-
----
-
-## Tech Stack
-
-- **Three.js 0.160** — WebGL rendering, orbit controls, procedural geometry
-- **Vanilla HTML/CSS/JS** — Zero build step, no framework dependencies
-- **CSS Grid + Flexbox** — Responsive layout system
-- **Python HTTP Server** — Simple local deployment (or any static host)
-
----
-
-## Quick Start
-
-```bash
-# Clone the repo
-git clone https://github.com/nebulacloud-studio/geovision-pro-3d-showcase.git
-cd geovision-pro-3d-showcase
-
-# Serve locally (Python 3)
-python -m http.server 8080
-
-# Open in browser
-# http://localhost:8080
-```
-
-Or deploy to any static hosting (Netlify, Vercel, GitHub Pages, S3).
+- **Engine:** Three.js 0.160 with ES import maps — zero bundler, zero build step
+- **Procedural 3D:** Fully code-generated LiDAR scanner model with tripod, rotating mirror head, laser beams, and ambient point cloud — no external assets
+- **Interactive Terrain:** 8,000-point procedural terrain with heightfield mesh, wireframe overlay, and three visualization modes (Terrain / Point Cloud / Scan Animation) with OrbitControls
+- **Product Catalog:** Six instrument cards with hover effects, tech specs, and responsive CSS Grid layout
+- **Lead Capture:** Two integrated forms — product inquiry form and waitlist email capture with NebulaCloud Studio routing
+- **Responsiveness:** Mobile-first design with hamburger navigation, fluid CSS Grid/Flexbox layouts, and 44px+ touch targets
+- **Performance:** Shadow mapping (PCFSoft), fog rendering, instanced particle systems, adaptive pixel ratio
 
 ---
 
@@ -69,32 +60,24 @@ Or deploy to any static hosting (Netlify, Vercel, GitHub Pages, S3).
 
 ```
 .
-├── index.html          # Complete application (HTML + CSS + JS)
+├── index.html          # Complete application (HTML + CSS + JS — single file)
 ├── README.md           # This file
 └── .gitignore
 ```
 
----
+## Quick Start
 
-## Why This Matters
+```bash
+git clone https://github.com/studio-public-demos/geovision-pro-showcase.git
+cd geovision-pro-showcase
+python -m http.server 8080
+# Open http://localhost:8080
+```
 
-For geospatial companies, the gap between technical capability and market perception is often the sales bottleneck. An immersive 3D product showcase:
-
-- **Builds trust** — Seeing LiDAR in 3D signals technical competence
-- **Educates buyers** — Interactive demos explain complex scanning concepts intuitively
-- **Qualifies leads** — Waitlist + industry targeting captures high-intent prospects
-- **Differentiates** — Most surveying company sites are static brochures; this stands out
-
----
-
-## Built with NebulaCloud Studio
-
-This project was built end-to-end using **NebulaCloud Studio** — the AI-powered development platform that lets you describe a product and receive a complete, production-ready deliverable in minutes.
-
-**[Join the waitlist at nebulacloud.studio →](https://nebulacloud.studio)**
+Deployable to any static host: GitHub Pages, Netlify, Vercel, S3.
 
 ---
 
-## License
+*LiDAR scanner model built procedurally using Three.js geometry. Products and company details are representative samples for demonstration purposes.*
 
-MIT — Use this as a template, starter, or reference for your own geospatial product showcase.
+*Built with [NebulaCloud Studio](https://nebulacloud.studio) — the AI-powered development platform for production-grade geospatial product delivery.*
