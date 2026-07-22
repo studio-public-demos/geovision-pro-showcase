@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoVision Pro | LiDAR & Surveying Solutions</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0a0a0f;
+  color: #e0e0e0;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 3px; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 40px;
+  transition: background 0.3s, box-shadow 0.3s;
+  backdrop-filter: blur(12px);
+  background: rgba(10,10,18,0.7);
+}
+nav.scrolled { background: rgba(10,10,18,0.95); box-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+nav .logo { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.5px; color: #fff; }
+nav .logo span { color: #3b82f6; }
+nav .links { display: flex; gap: 32px; list-style: none; }
+nav .links a { color: #b0b0c0; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+nav .links a:hover { color: #3b82f6; }
+nav .cta-btn {
+  background: #3b82f6; color: #fff; border: none;
+  padding: 10px 22px; border-radius: 8px;
+  font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+nav .cta-btn:hover { background: #2563eb; transform: translateY(-1px); }
+nav .hamburger { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+.hero {
+  position: relative; height: 100vh; min-height: 600px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.hero-content {
+  position: relative; z-index: 10; text-align: center;
+  max-width: 800px; padding: 0 24px;
+}
+.hero-content h1 { font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; color: #fff; }
+.hero-content h1 span { background: linear-gradient(135deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-content p { font-size: clamp(0.95rem, 2vw, 1.15rem); color: #9090a8; margin-bottom: 36px; max-width: 560px; margin-left: auto; margin-right: auto; }
+.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: #3b82f6; color: #fff; border: none;
+  padding: 14px 32px; border-radius: 10px;
+  font-size: 1rem; font-weight: 600; cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,130,246,0.4); }
+.btn-outline {
+  background: transparent; color: #e0e0e0; border: 2px solid rgba(255,255,255,0.2);
+  padding: 14px 32px; border-radius: 10px;
+  font-size: 1rem; font-weight: 600; cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  text-decoration: none; display: inline-block;
+}
+.btn-outline:hover { border-color: #3b82f6; color: #3b82f6; transform: translateY(-2px); }
+
+.scroll-indicator {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: floatDown 2s ease-in-out infinite;
+}
+.scroll-indicator span { font-size: 0.7rem; color: #606080; text-transform: uppercase; letter-spacing: 2px; }
+.scroll-indicator .arrow { width: 20px; height: 20px; border-right: 2px solid #606080; border-bottom: 2px solid #606080; transform: rotate(45deg); }
+@keyframes floatDown { 0%, 100% { opacity: 0.6; transform: translateX(-50%) translateY(0); } 50% { opacity: 1; transform: translateX(-50%) translateY(8px); } }
+
+section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+.section-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: #3b82f6; margin-bottom: 12px; font-weight: 600; }
+.section-title { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; color: #fff; margin-bottom: 16px; }
+.section-subtitle { font-size: 1rem; color: #707088; margin-bottom: 48px; max-width: 500px; }
+
+#products { background: #0d0d18; }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.product-card {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px; padding: 32px; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  cursor: pointer; position: relative; overflow: hidden;
+}
+.product-card:hover { transform: translateY(-6px); border-color: rgba(59,130,246,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.product-card .icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; }
+.product-card .icon.blue { background: rgba(59,130,246,0.15); color: #3b82f6; }
+.product-card .icon.purple { background: rgba(139,92,246,0.15); color: #8b5cf6; }
+.product-card .icon.green { background: rgba(34,197,94,0.15); color: #22c55e; }
+.product-card .icon.amber { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.product-card h3 { font-size: 1.25rem; font-weight: 600; color: #fff; margin-bottom: 8px; }
+.product-card p { font-size: 0.9rem; color: #808098; line-height: 1.6; margin-bottom: 16px; }
+.product-card .specs { display: flex; gap: 16px; flex-wrap: wrap; }
+.product-card .spec { font-size: 0.75rem; color: #606078; background: rgba(255,255,255,0.04); padding: 4px 10px; border-radius: 6px; }
+.product-card .badge { position: absolute; top: 16px; right: 16px; background: #3b82f6; color: #fff; font-size: 0.65rem; padding: 4px 10px; border-radius: 20px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+.demo-section { background: #060610; position: relative; overflow: hidden; padding: 0; max-width: 100%; }
+.demo-container { width: 100%; height: 600px; position: relative; }
+.demo-container canvas { width: 100%; height: 100%; }
+.demo-overlay {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  z-index: 10; display: flex; gap: 12px;
+}
+.demo-btn {
+  background: rgba(255,255,255,0.08); color: #e0e0e0; border: 1px solid rgba(255,255,255,0.1);
+  padding: 10px 20px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.demo-btn:hover, .demo-btn.active { background: rgba(59,130,246,0.2); border-color: #3b82f6; }
+
+#about { background: #0a0a0f; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.about-text p { color: #9090a8; margin-bottom: 20px; font-size: 0.95rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.stat { text-align: center; }
+.stat .number { font-size: 2.2rem; font-weight: 800; color: #3b82f6; }
+.stat .label { font-size: 0.8rem; color: #606078; margin-top: 4px; }
+.about-visual {
+  background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px; padding: 40px; text-align: center;
+}
+.about-visual .mini-map { width: 100%; aspect-ratio: 1; background: radial-gradient(circle at 30% 40%, rgba(59,130,246,0.15), transparent 70%), repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 30px), repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 30px); border-radius: 12px; position: relative; }
+.about-visual .mini-map::after { content: ''; position: absolute; top: 40%; left: 30%; width: 12px; height: 12px; background: #3b82f6; border-radius: 50%; box-shadow: 0 0 20px rgba(59,130,246,0.6); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(2); opacity: 0.4; } }
+
+#contact { background: #0d0d18; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.contact-form input, .contact-form textarea, .contact-form select {
+  width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+  color: #e0e0e0; font-size: 0.9rem; font-family: inherit;
+  transition: border-color 0.2s;
+}
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { outline: none; border-color: #3b82f6; }
+.contact-form textarea { min-height: 120px; resize: vertical; }
+.contact-info { display: flex; flex-direction: column; gap: 24px; }
+.contact-item { display: flex; gap: 16px; align-items: flex-start; }
+.contact-item .ci-icon { width: 44px; height: 44px; background: rgba(59,130,246,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #3b82f6; flex-shrink: 0; }
+.contact-item h4 { font-size: 0.95rem; color: #fff; margin-bottom: 4px; }
+.contact-item p { font-size: 0.85rem; color: #808098; }
+
+#waitlist { background: linear-gradient(135deg, #08081a 0%, #0d0d28 50%, #08081a 100%); position: relative; overflow: hidden; }
+#waitlist::before {
+  content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px; background: radial-gradient(circle, rgba(59,130,246,0.12), transparent 70%);
+  pointer-events: none;
+}
+.waitlist-content { position: relative; z-index: 1; text-align: center; max-width: 700px; margin: 0 auto; }
+.audience-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 32px; }
+.audience-badge {
+  background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25);
+  color: #8bb8ff; font-size: 0.72rem; font-weight: 600; padding: 6px 14px; border-radius: 20px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.waitlist-form { display: flex; gap: 12px; max-width: 480px; margin: 32px auto 0; }
+.waitlist-form input {
+  flex: 1; padding: 16px 20px; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+  color: #fff; font-size: 1rem; font-family: inherit;
+  transition: border-color 0.2s;
+}
+.waitlist-form input:focus { outline: none; border-color: #3b82f6; }
+.waitlist-form input::placeholder { color: #606080; }
+.waitlist-form .btn-primary { padding: 16px 32px; white-space: nowrap; }
+.waitlist-benefits { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 48px; }
+.waitlist-benefit { text-align: center; max-width: 180px; }
+.waitlist-benefit .wb-icon { font-size: 1.5rem; margin-bottom: 8px; }
+.waitlist-benefit h4 { font-size: 0.85rem; color: #fff; margin-bottom: 4px; }
+.waitlist-benefit p { font-size: 0.75rem; color: #707088; }
+
+footer { background: #060610; padding: 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.04); }
+footer p { color: #505068; font-size: 0.8rem; }
+
+.toast {
+  position: fixed; bottom: 32px; right: 32px; z-index: 9999;
+  background: #22c55e; color: #000; padding: 14px 24px; border-radius: 10px;
+  font-weight: 600; font-size: 0.9rem;
+  opacity: 0; transform: translateY(20px); transition: all 0.3s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav { padding: 12px 20px; }
+  nav .links { display: none; }
+  nav .links.open {
+    display: flex; flex-direction: column; position: absolute;
+    top: 100%; left: 0; right: 0; background: rgba(10,10,18,0.98);
+    padding: 20px; gap: 16px; border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  nav .hamburger { display: block; }
+  nav .cta-btn { display: none; }
+  nav .cta-btn.mobile-show { display: block; width: 100%; text-align: center; }
+
+  section { padding: 60px 20px; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .hero-content h1 { font-size: 2rem; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .demo-container { height: 400px; }
+  .waitlist-form { flex-direction: column; }
+  .waitlist-benefits { gap: 16px; }
+}
+
+@media (max-width: 480px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="logo">GeoVision <span>Pro</span></div>
+  <ul class="links" id="navLinks">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#demo">3D Demo</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#waitlist">Waitlist</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+  <a href="#waitlist" class="cta-btn">Join Waitlist</a>
+</nav>
+
+<section class="hero" id="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <h1>Precision LiDAR &amp; <span>Surveying</span> Solutions</h1>
+    <p>Trusted by surveyors, civil engineers, construction firms, mining operations, urban planners, environmental agencies, and infrastructure teams worldwide. Industry-leading 3D laser scanners, mobile mapping systems, and geospatial software for professionals who demand millimeter accuracy.</p>
+    <div class="hero-buttons">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#demo" class="btn-outline">Live 3D Demo</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="section-tag">Product Line</div>
+  <h2 class="section-title">Surveying Instruments</h2>
+  <p class="section-subtitle">From terrestrial laser scanners to UAV LiDAR payloads, every instrument engineered for field reliability.</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <span class="badge">New</span>
+      <div class="icon blue">&#9651;</div>
+      <h3>GV-T1000 Terrestrial Scanner</h3>
+      <p>High-speed phase-based laser scanner with 1M pts/sec capture rate and 270m range. Integrated HDR camera and dual-axis compensator.</p>
+      <div class="specs">
+        <span class="spec">Range: 270m</span>
+        <span class="spec">1M pts/s</span>
+        <span class="spec">IP54</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="icon purple">&#9650;</div>
+      <h3>GV-U200 UAV LiDAR</h3>
+      <p>Lightweight 800g payload for drones. 3 returns, 200m range, integrated GNSS/IMU for survey-grade point clouds from the sky.</p>
+      <div class="specs">
+        <span class="spec">800g</span>
+        <span class="spec">200m</span>
+        <span class="spec">3 Returns</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="icon green">&#9632;</div>
+      <h3>GV-M500 Mobile Mapper</h3>
+      <p>Vehicle-mounted system with dual LiDAR sensors and 360° cameras. Ideal for road corridors, urban modeling, and digital twins.</p>
+      <div class="specs">
+        <span class="spec">Dual Scanner</span>
+        <span class="spec">360° Cam</span>
+        <span class="spec">500m Corridor</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="icon amber">&#9671;</div>
+      <h3>GV-SLAM Handheld</h3>
+      <p>Walk-and-scan SLAM device for indoor mapping, construction progress, and tight spaces. Real-time point cloud visualization on tablet.</p>
+      <div class="specs">
+        <span class="spec">SLAM</span>
+        <span class="spec">Real-time</span>
+        <span class="spec">Indoor/Outdoor</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="icon blue">&#9783;</div>
+      <h3>GeoVision Studio Software</h3>
+      <p>Complete point cloud processing suite: registration, classification, feature extraction, and CAD export. Supports all major formats.</p>
+      <div class="specs">
+        <span class="spec">AI Classification</span>
+        <span class="spec">CAD Export</span>
+        <span class="spec">Cloud Sync</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="icon purple">&#9776;</div>
+      <h3>GV-Total Station TS-8</h3>
+      <p>Robotic total station with 1" angular accuracy. Long-range EDM, auto-tracking, and field controller with cloud connectivity.</p>
+      <div class="specs">
+        <span class="spec">1" Accuracy</span>
+        <span class="spec">3000m EDM</span>
+        <span class="spec">Auto-track</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo-section">
+  <div class="demo-container">
+    <canvas id="demoCanvas"></canvas>
+    <div class="demo-overlay">
+      <button class="demo-btn active" data-mode="terrain">Terrain</button>
+      <button class="demo-btn" data-mode="pointcloud">Point Cloud</button>
+      <button class="demo-btn" data-mode="scan">Scan Animation</button>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-tag">About Us</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="section-title">Engineering Precision Since 2012</h2>
+      <p>GeoVision Pro designs and manufactures professional-grade geospatial instruments for surveyors, engineers, and researchers worldwide. Our LiDAR systems are deployed across 40+ countries on every continent.</p>
+      <p>We combine Swiss precision engineering with modern software workflows to deliver end-to-end solutions: from field data capture to processed deliverables.</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="number">2,400+</div>
+          <div class="label">Systems Deployed</div>
+        </div>
+        <div class="stat">
+          <div class="number">40+</div>
+          <div class="label">Countries</div>
+        </div>
+        <div class="stat">
+          <div class="number">99.7%</div>
+          <div class="label">Uptime SLA</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="mini-map"></div>
+      <p style="color:#707088;font-size:0.8rem;margin-top:16px;">Global deployment footprint</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-tag">Contact</div>
+  <div class="contact-grid">
+    <div>
+      <h2 class="section-title">Let's Talk</h2>
+      <p class="section-subtitle">Request a demo, get a quote, or ask our engineers about your project requirements.</p>
+      <form class="contact-form" id="contactForm">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <select required>
+          <option value="" disabled selected>I'm interested in...</option>
+          <option>Terrestrial Scanner</option>
+          <option>UAV LiDAR</option>
+          <option>Mobile Mapper</option>
+          <option>Handheld SLAM</option>
+          <option>Software</option>
+          <option>Total Station</option>
+          <option>Other / Multiple</option>
+        </select>
+        <textarea placeholder="Tell us about your project..."></textarea>
+        <button type="submit" class="btn-primary" style="width:100%;">Send Inquiry</button>
+      </form>
+    </div>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="ci-icon">&#9993;</div>
+        <div>
+          <h4>Email</h4>
+          <p>sales@geovisionpro.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">&#9742;</div>
+        <div>
+          <h4>Phone</h4>
+          <p>+1 (800) 555-GEOV</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">&#9962;</div>
+        <div>
+          <h4>Headquarters</h4>
+          <p>200 Precision Drive<br>Zurich, Switzerland 8005</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">&#128197;</div>
+        <div>
+          <h4>Schedule a Call</h4>
+          <p>Available Mon-Fri, 8am-6pm CET</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="waitlist">
+  <div class="waitlist-content">
+    <div class="section-tag">Join the Future</div>
+    <h2 class="section-title">Shape the Next Generation of Geospatial Intelligence</h2>
+    <p class="section-subtitle" style="max-width:600px;margin-left:auto;margin-right:auto;">GeoVision Pro is launching an integrated platform that connects LiDAR hardware, cloud processing, and AI-powered analytics into one seamless workflow. Be first in line.</p>
+    <div class="audience-badges">
+      <span class="audience-badge">Surveying & Mapping</span>
+      <span class="audience-badge">Civil Engineering</span>
+      <span class="audience-badge">Construction & BIM</span>
+      <span class="audience-badge">Mining & Resources</span>
+      <span class="audience-badge">Urban Planning</span>
+      <span class="audience-badge">Environmental</span>
+      <span class="audience-badge">Infrastructure</span>
+      <span class="audience-badge">Utilities & Energy</span>
+      <span class="audience-badge">Academia & Research</span>
+      <span class="audience-badge">Defense & Security</span>
+    </div>
+    <form class="waitlist-form" id="waitlistForm">
+      <input type="email" placeholder="Enter your work email" required>
+      <button type="submit" class="btn-primary">Join Waitlist</button>
+    </form>
+    <p style="font-size:0.75rem;color:#505068;margin-top:12px;">Early access members get priority onboarding, exclusive pricing, and direct input on the product roadmap.</p>
+    <div class="waitlist-benefits">
+      <div class="waitlist-benefit">
+        <div class="wb-icon" style="color:#3b82f6;">&#9733;</div>
+        <h4>Priority Access</h4>
+        <p>First to receive hardware demos and software beta invites</p>
+      </div>
+      <div class="waitlist-benefit">
+        <div class="wb-icon" style="color:#8b5cf6;">&#9881;</div>
+        <h4>Founder Pricing</h4>
+        <p>Lock in early-adopter rates before public launch</p>
+      </div>
+      <div class="waitlist-benefit">
+        <div class="wb-icon" style="color:#22c55e;">&#9998;</div>
+        <h4>Shape the Roadmap</h4>
+        <p>Your use case directly influences feature development</p>
+      </div>
+      <div class="waitlist-benefit">
+        <div class="wb-icon" style="color:#f59e0b;">&#9745;</div>
+        <h4>Dedicated Onboarding</h4>
+        <p>1-on-1 setup session with a geospatial solutions engineer</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 GeoVision Pro. All rights reserved.</p>
+</footer>
+
+<div class="toast" id="toast">Message sent successfully!</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ============ HERO 3D SCENE ============
+const heroCanvas = document.getElementById('heroCanvas');
+const heroRenderer = new THREE.WebGLRenderer({ canvas: heroCanvas, antialias: true, alpha: true });
+heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+heroRenderer.shadowMap.enabled = true;
+heroRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const heroScene = new THREE.Scene();
+const heroCamera = new THREE.PerspectiveCamera(55, 2, 0.1, 100);
+heroCamera.position.set(0, 2.5, 8);
+heroCamera.lookAt(0, 1, 0);
+
+heroScene.fog = new THREE.FogExp2(0x0a0a0f, 0.0008);
+
+const heroAmbient = new THREE.AmbientLight(0x1a1a3a, 1.5);
+heroScene.add(heroAmbient);
+const heroKey = new THREE.DirectionalLight(0xffffff, 3);
+heroKey.position.set(8, 10, 5);
+heroKey.castShadow = true;
+heroKey.shadow.mapSize.set(1024, 1024);
+heroKey.shadow.camera.near = 0.5;
+heroKey.shadow.camera.far = 50;
+heroKey.shadow.camera.left = -10;
+heroKey.shadow.camera.right = 10;
+heroKey.shadow.camera.top = 10;
+heroKey.shadow.camera.bottom = -10;
+heroScene.add(heroKey);
+
+const heroRim = new THREE.DirectionalLight(0x3b82f6, 2);
+heroRim.position.set(-3, 2, -4);
+heroScene.add(heroRim);
+
+const heroBottom = new THREE.PointLight(0x8b5cf6, 4, 8);
+heroBottom.position.set(0, -1, 2);
+heroScene.add(heroBottom);
+
+const heroGround = new THREE.Mesh(
+  new THREE.PlaneGeometry(40, 40),
+  new THREE.MeshStandardMaterial({ color: 0x111122, roughness: 0.9, metalness: 0.3 })
+);
+heroGround.rotation.x = -Math.PI / 2;
+heroGround.position.y = -3;
+heroGround.receiveShadow = true;
+heroScene.add(heroGround);
+
+const gridHelper = new THREE.PolarGridHelper(8, 48, 24, 256, 0x1a1a3a, 0x1a1a3a);
+gridHelper.position.y = -2.99;
+heroScene.add(gridHelper);
+
+function createScannerBody() {
+  const group = new THREE.Group();
+
+  const tripodLegGeo = new THREE.CylinderGeometry(0.06, 0.08, 3, 8);
+  const tripodLegMat = new THREE.MeshStandardMaterial({ color: 0x333344, roughness: 0.4, metalness: 0.8 });
+
+  for (let i = 0; i < 3; i++) {
+    const angle = (i / 3) * Math.PI * 2 + Math.PI / 6;
+    const leg = new THREE.Mesh(tripodLegGeo, tripodLegMat);
+    leg.position.set(Math.cos(angle) * 0.7, -1.8, Math.sin(angle) * 0.7);
+    leg.rotation.z = (Math.cos(angle) > 0 ? 1 : -1) * 0.25;
+    leg.rotation.x = (Math.sin(angle) > 0 ? 1 : -1) * 0.25;
+    leg.castShadow = true;
+    leg.receiveShadow = true;
+    group.add(leg);
+  }
+
+  const tribrach = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.35, 0.45, 0.2, 32),
+    new THREE.MeshStandardMaterial({ color: 0x444455, roughness: 0.3, metalness: 0.9 })
+  );
+  tribrach.position.y = -0.2;
+  tribrach.castShadow = true;
+  group.add(tribrach);
+
+  const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.3, 0.35, 0.4, 32),
+    new THREE.MeshStandardMaterial({ color: 0x222233, roughness: 0.2, metalness: 0.85 })
+  );
+  base.position.y = 0.1;
+  base.castShadow = true;
+  base.receiveShadow = true;
+  group.add(base);
+
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.25, 0.28, 1.2, 32),
+    new THREE.MeshStandardMaterial({ color: 0x2a2a3a, roughness: 0.25, metalness: 0.8 })
+  );
+  body.position.y = 0.8;
+  body.castShadow = true;
+  body.receiveShadow = true;
+  group.add(body);
+
+  const ringGeo = new THREE.TorusGeometry(0.26, 0.03, 16, 32);
+  const ringMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.2, metalness: 0.6, emissive: 0x3b82f6, emissiveIntensity: 0.4 });
+  const ring1 = new THREE.Mesh(ringGeo, ringMat);
+  ring1.position.y = 1.2;
+  ring1.castShadow = true;
+  group.add(ring1);
+  const ring2 = new THREE.Mesh(ringGeo, ringMat);
+  ring2.position.y = 0.9;
+  ring2.castShadow = true;
+  group.add(ring2);
+
+  const mirrorHousing = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.28, 0.28, 0.25, 32),
+    new THREE.MeshStandardMaterial({ color: 0x1a1a2e, roughness: 0.15, metalness: 0.9 })
+  );
+  mirrorHousing.position.y = 1.5;
+  mirrorHousing.castShadow = true;
+  mirrorHousing.receiveShadow = true;
+  group.add(mirrorHousing);
+
+  const mirrorTop = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.2, 0.26, 0.1, 32),
+    new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.1, metalness: 0.7, emissive: 0x3b82f6, emissiveIntensity: 0.3 })
+  );
+  mirrorTop.position.y = 1.65;
+  mirrorTop.castShadow = true;
+  group.add(mirrorTop);
+
+  const lens = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.08, 0.08, 0.15, 32),
+    new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.05, metalness: 0.3, emissive: 0x111111, emissiveIntensity: 0.2 })
+  );
+  lens.position.set(0.22, 1.5, 0);
+  lens.rotation.z = Math.PI / 2;
+  group.add(lens);
+
+  const scannerGroup = new THREE.Group();
+  scannerGroup.add(group);
+
+  scannerGroup.spinGroup = new THREE.Group();
+  scannerGroup.spinGroup.add(mirrorHousing, mirrorTop, lens);
+  mirrorHousing.parent.remove(mirrorHousing);
+  mirrorTop.parent.remove(mirrorTop);
+  lens.parent.remove(lens);
+  scannerGroup.spinGroup.add(mirrorHousing);
+  scannerGroup.spinGroup.add(mirrorTop);
+  scannerGroup.spinGroup.add(lens);
+  scannerGroup.spinGroup.position.y = 1.5;
+  scannerGroup.add(scannerGroup.spinGroup);
+
+  return scannerGroup;
+}
+
+const scanner = createScannerBody();
+scanner.position.set(0, 0.5, 0);
+heroScene.add(scanner);
+
+// Beam particles
+const beamGroup = new THREE.Group();
+for (let i = 0; i < 3; i++) {
+  const beamGeo = new THREE.CylinderGeometry(0.008, 0.008, 3, 8);
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.6 });
+  const beam = new THREE.Mesh(beamGeo, beamMat);
+  beam.position.set(0.25, 1.5, 0);
+  beam.rotation.z = Math.PI / 2;
+  beam.rotation.y = (i / 3) * Math.PI * 2;
+  beamGroup.add(beam);
+}
+scanner.add(beamGroup);
+
+// Point cloud around scanner
+const pointsCount = 3000;
+const pointsGeo = new THREE.BufferGeometry();
+const positions = new Float32Array(pointsCount * 3);
+const colors = new Float32Array(pointsCount * 3);
+for (let i = 0; i < pointsCount; i++) {
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.random() * Math.PI * 0.7;
+  const r = 1.8 + Math.random() * 3.5;
+  positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+  positions[i * 3 + 1] = r * Math.cos(phi) - 0.5;
+  positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+  const t = Math.random();
+  colors[i * 3] = 0.15 + t * 0.15;
+  colors[i * 3 + 1] = 0.3 + t * 0.3;
+  colors[i * 3 + 2] = 0.7 + t * 0.3;
+}
+pointsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+pointsGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+const pointsMat = new THREE.PointsMaterial({ size: 0.03, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.7 });
+const pointCloud = new THREE.Points(pointsGeo, pointsMat);
+heroScene.add(pointCloud);
+
+// Floating atmospheric particles
+const atmosCount = 600;
+const atmosGeo = new THREE.BufferGeometry();
+const atmosPositions = new Float32Array(atmosCount * 3);
+for (let i = 0; i < atmosCount; i++) {
+  atmosPositions[i * 3] = (Math.random() - 0.5) * 16;
+  atmosPositions[i * 3 + 1] = Math.random() * 8 - 2;
+  atmosPositions[i * 3 + 2] = (Math.random() - 0.5) * 12;
+}
+atmosGeo.setAttribute('position', new THREE.BufferAttribute(atmosPositions, 3));
+const atmosMat = new THREE.PointsMaterial({ size: 0.015, color: 0x3b82f6, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.4 });
+const atmosParticles = new THREE.Points(atmosGeo, atmosMat);
+heroScene.add(atmosParticles);
+
+function resizeHero() {
+  const rect = heroCanvas.parentElement.getBoundingClientRect();
+  heroRenderer.setSize(rect.width, rect.height);
+  heroCamera.aspect = rect.width / Math.max(rect.height, 1);
+  heroCamera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resizeHero);
+resizeHero();
+
+// ============ DEMO 3D SCENE ============
+const demoCanvas = document.getElementById('demoCanvas');
+const demoRenderer = new THREE.WebGLRenderer({ canvas: demoCanvas, antialias: true, alpha: true });
+demoRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+demoRenderer.shadowMap.enabled = true;
+
+const demoScene = new THREE.Scene();
+demoScene.fog = new THREE.FogExp2(0x060610, 0.0005);
+demoScene.background = new THREE.Color(0x060610);
+
+const demoCamera = new THREE.PerspectiveCamera(50, 2, 0.1, 100);
+demoCamera.position.set(12, 7, 12);
+demoCamera.lookAt(0, 0, 0);
+
+const demoAmbient = new THREE.AmbientLight(0x1a1a3a, 2);
+demoScene.add(demoAmbient);
+const demoDir = new THREE.DirectionalLight(0xffffff, 3);
+demoDir.position.set(10, 15, 8);
+demoDir.castShadow = true;
+demoDir.shadow.mapSize.set(2048, 2048);
+demoDir.shadow.camera.near = 0.5;
+demoDir.shadow.camera.far = 60;
+demoDir.shadow.camera.left = -15;
+demoDir.shadow.camera.right = 15;
+demoDir.shadow.camera.top = 15;
+demoDir.shadow.camera.bottom = -15;
+demoScene.add(demoDir);
+
+const controls = new OrbitControls(demoCamera, demoCanvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.target.set(0, 0, 0);
+controls.maxPolarAngle = Math.PI * 0.55;
+controls.minDistance = 4;
+controls.maxDistance = 25;
+controls.update();
+
+// Terrain
+const terrainSize = 16;
+const terrainSeg = 128;
+const terrainGeo = new THREE.PlaneGeometry(terrainSize, terrainSize, terrainSeg, terrainSeg);
+terrainGeo.rotateX(-Math.PI / 2);
+const heights = terrainGeo.attributes.position.array;
+for (let i = 0; i < heights.length; i += 3) {
+  const x = heights[i];
+  const z = heights[i + 2];
+  const d = Math.sqrt(x * x + z * z);
+  heights[i + 1] = (
+    Math.sin(x * 0.8) * Math.cos(z * 0.9) * 1.2 +
+    Math.sin(x * 2.1 + z * 1.3) * 0.5 +
+    Math.cos(z * 1.7) * 0.7 +
+    Math.sin((x + 3) * 0.6) * 0.8 +
+    Math.exp(-d * 0.15) * 1.5
+  ) * 0.8;
+}
+terrainGeo.computeVertexNormals();
+const terrainMat = new THREE.MeshStandardMaterial({
+  color: 0x1a2a1a,
+  roughness: 0.6,
+  metalness: 0.2,
+  wireframe: false
+});
+const terrain = new THREE.Mesh(terrainGeo, terrainMat);
+terrain.receiveShadow = true;
+terrain.castShadow = true;
+demoScene.add(terrain);
+
+// Wireframe overlay
+const wireframeMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, wireframe: true, transparent: true, opacity: 0.08 });
+const wireframeMesh = new THREE.Mesh(terrainGeo, wireframeMat);
+wireframeMesh.position.y = 0.02;
+demoScene.add(wireframeMesh);
+
+// Grid
+const demoGrid = new THREE.PolarGridHelper(10, 64, 32, 256, 0x1a1a2e, 0x1a1a2e);
+demoGrid.position.y = -0.01;
+demoScene.add(demoGrid);
+
+// Point cloud for demo
+const demoPointsCount = 8000;
+const demoPointsGeo = new THREE.BufferGeometry();
+const demoPositions = new Float32Array(demoPointsCount * 3);
+const demoColors = new Float32Array(demoPointsCount * 3);
+for (let i = 0; i < demoPointsCount; i++) {
+  const x = (Math.random() - 0.5) * terrainSize * 0.8;
+  const z = (Math.random() - 0.5) * terrainSize * 0.8;
+  const d = Math.sqrt(x * x + z * z);
+  const y = (
+    Math.sin(x * 0.8) * Math.cos(z * 0.9) * 1.2 +
+    Math.sin(x * 2.1 + z * 1.3) * 0.5 +
+    Math.cos(z * 1.7) * 0.7 +
+    Math.sin((x + 3) * 0.6) * 0.8 +
+    Math.exp(-d * 0.15) * 1.5
+  ) * 0.8 + 0.02 + Math.random() * 0.1;
+  demoPositions[i * 3] = x;
+  demoPositions[i * 3 + 1] = y;
+  demoPositions[i * 3 + 2] = z;
+  const h = (y + 1) / 3;
+  demoColors[i * 3] = 0.1 + h * 0.15;
+  demoColors[i * 3 + 1] = 0.4 + h * 0.3;
+  demoColors[i * 3 + 2] = 0.2 + h * 0.8;
+}
+demoPointsGeo.setAttribute('position', new THREE.BufferAttribute(demoPositions, 3));
+demoPointsGeo.setAttribute('color', new THREE.BufferAttribute(demoColors, 3));
+const demoPointsMat = new THREE.PointsMaterial({ size: 0.04, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.6 });
+const demoPointCloud = new THREE.Points(demoPointsGeo, demoPointsMat);
+demoScene.add(demoPointCloud);
+
+// Scan ring
+const scanRingGeo = new THREE.TorusGeometry(3, 0.02, 16, 100);
+const scanRingMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.7 });
+const scanRing = new THREE.Mesh(scanRingGeo, scanRingMat);
+scanRing.rotation.x = -Math.PI / 2;
+scanRing.position.y = 2;
+demoScene.add(scanRing);
+
+// Scan beam cones
+const scanBeams = new THREE.Group();
+for (let i = 0; i < 32; i++) {
+  const beamGeo = new THREE.CylinderGeometry(0.01, 0.01, 3.5, 6);
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.3 });
+  const beam = new THREE.Mesh(beamGeo, beamMat);
+  const angle = (i / 32) * Math.PI * 2;
+  beam.position.set(Math.cos(angle) * 3, 3.75, Math.sin(angle) * 3);
+  beam.rotation.z = Math.PI / 2;
+  beam.rotation.y = -angle;
+  scanBeams.add(beam);
+}
+scanBeams.visible = false;
+demoScene.add(scanBeams);
+
+let demoMode = 'terrain';
+let scanAngle = 0;
+let scanVisible = false;
+
+function resizeDemo() {
+  const rect = demoCanvas.parentElement.getBoundingClientRect();
+  demoRenderer.setSize(rect.width, rect.height);
+  demoCamera.aspect = rect.width / Math.max(rect.height, 1);
+  demoCamera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resizeDemo);
+resizeDemo();
+
+// Mode buttons
+document.querySelectorAll('.demo-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    demoMode = btn.dataset.mode;
+    scanVisible = demoMode === 'scan';
+    scanBeams.visible = scanVisible;
+    scanRing.visible = demoMode !== 'pointcloud';
+    demoPointCloud.visible = demoMode !== 'terrain';
+    terrain.visible = demoMode !== 'pointcloud';
+    wireframeMesh.visible = demoMode !== 'pointcloud';
+    if (demoMode === 'pointcloud') {
+      demoPointCloud.visible = true;
+      demoPointCloud.material.opacity = 0.85;
+    } else {
+      demoPointCloud.material.opacity = 0.6;
+    }
+  });
+});
+
+// ============ ANIMATION LOOP ============
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  // Hero scene
+  if (scanner.spinGroup) {
+    scanner.spinGroup.rotation.y = t * 2;
+  }
+  pointCloud.rotation.y = t * 0.15;
+  pointCloud.rotation.x = Math.sin(t * 0.3) * 0.1;
+  atmosParticles.rotation.y = t * 0.05;
+  atmosParticles.position.y = Math.sin(t * 0.4) * 0.5;
+
+  // Beam rotation
+  beamGroup.rotation.y = t * 3;
+  beamGroup.children.forEach((beam, i) => {
+    beam.material.opacity = 0.3 + Math.sin(t * 6 + i) * 0.3;
+  });
+
+  heroCamera.position.x = Math.sin(t * 0.2) * 1.5;
+  heroCamera.position.y = 2.4 + Math.sin(t * 0.25) * 0.3;
+  heroCamera.lookAt(0, 1.2, 1);
+
+  heroRenderer.render(heroScene, heroCamera);
+
+  // Demo scene
+  scanAngle += 0.02;
+  if (scanVisible) {
+    scanRing.position.y = 0.5 + Math.sin(t * 2) * 2.5;
+    scanRing.scale.setScalar(0.3 + Math.sin(t * 2) * 0.7 + 0.7);
+    scanRing.material.opacity = 0.3 + Math.sin(t * 4) * 0.3;
+    scanBeams.rotation.y = scanAngle;
+    scanBeams.position.y = scanRing.position.y;
+    scanBeams.children.forEach((beam, i) => {
+      beam.material.opacity = 0.15 + Math.sin(t * 5 + i * 0.5) * 0.15;
+    });
+  }
+
+  controls.update();
+  demoRenderer.render(demoScene, demoCamera);
+}
+animate();
+
+// ============ UI INTERACTIONS ============
+// Nav scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile hamburger
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+document.querySelectorAll('#navLinks a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// Contact form
+const contactForm = document.getElementById('contactForm');
+const toast = document.getElementById('toast');
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+  contactForm.reset();
+});
+
+// Waitlist form
+const waitlistForm = document.getElementById('waitlistForm');
+waitlistForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = waitlistForm.querySelector('input').value;
+  toast.textContent = 'You are on the list! Redirecting...';
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+    window.open('https://nebulacloud.studio/waitlist?email=' + encodeURIComponent(email), '_blank');
+  }, 1500);
+  waitlistForm.reset();
+});
+
+// Smooth scroll for nav CTA
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+<footer style="text-align:center;padding:12px;margin-top:24px;opacity:0.5;font-size:11px;font-family:system-ui;color:#666;">
+  <a href="https://nebulacloud.studio" style="color:#3b82f6;text-decoration:none;">Built with NebulaCloud Studio</a>
+</footer>
+
+</body>
+</html>
