@@ -1,5 +1,7 @@
 # GeoVision Pro — Immersive 3D Geospatial Product Showcase
 
+> **Notice** - This repository is a public project showcase created using [NebulaCloud Studio](https://nebulacloud.studio). It contains only the showcase materials published here (and, where present, the client-side code needed to run the demonstration). The NebulaCloud Studio platform's proprietary source code, prompts, workflows, models, datasets, infrastructure and deployment configuration are not included, and no rights to them are granted.
+
 This project is a high-performance, interactive 3D product showcase for a geomatics company, deployed as a demonstration of the capabilities enabled by **[NebulaCloud Studio](https://nebulacloud.studio)**.
 
 An immersive WebGL-powered website featuring a procedurally-built LiDAR scanner, interactive terrain mapping, a full product catalog targeting 10 industry verticals, and a waitlist-driven lead capture flow — built entirely in a single, zero-dependency HTML file.
